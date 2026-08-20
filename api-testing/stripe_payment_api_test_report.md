@@ -8,7 +8,7 @@
 
 `/api/stripe/create-payment-intent`
 
-**Tool:** Thunder Client
+**Tool:** Thunder Client & POSTMAN
 
 ## Test Results
 
