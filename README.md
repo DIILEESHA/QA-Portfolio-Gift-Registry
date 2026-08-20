@@ -113,7 +113,4 @@ Regression coverage included:
 - Payment Flow Testing
 - Basic Test Automation Knowledge
 
-## 🔗 Live Project
-
-**Website:** https://gift-adrianandmiranda.vercel.app/# QA-Portfolio-Gift-Registry
 
