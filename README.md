@@ -88,14 +88,6 @@ Regression coverage included:
 - Mobile input behavior
 - Existing UI functionality
 
-## 🛠️ Testing Tools
-
-- **Thunder Client** — API testing
-- **Postman** — API testing
-- **Chrome DevTools** — responsive and browser testing
-- **Jira** — coursework / defect tracking experience
-- **Selenium WebDriver** — coursework automation experience
-- **Git & GitHub** — test documentation and version control
 
 ## 💻 Application Technology
 
