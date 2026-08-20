@@ -124,4 +124,4 @@ Regression coverage included:
 ## 🔗 Live Project
 
 **Website:** https://gift-adrianandmiranda.vercel.app/# QA-Portfolio-Gift-Registry
-# QA-Portfolio-Gift-Registry
+
