@@ -1,0 +1,7 @@
+Project Name,Gift Registry - Adrian & Miranda,,
+Tested By,Dileesha Nawarathna,,
+,,,
+Regression Cycle,Trigger,Test Cases Re-run,Result
+Regression Cycle 1,BUG-001 fix (max amount validation on custom gift field),"TC001, TC002, TC003, TC004, TC008, TC013","All Pass - fix confirmed working, no new issues found in related flows"
+Regression Cycle 2,BUG-002 fix (Cancel on Payment step no longer closes modal / loses data),"TC012, TC001, TC003, TC013","All Pass - fix confirmed working, no new issues found in related flows"
+Regression Cycle 3,"BUG-003 fix (mobile input font-size increased to 16px+, resolves auto-zoom)","TC022, TC021, TC003","All Pass - fix confirmed working, no new issues found in related flows"

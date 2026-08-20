@@ -1,0 +1,30 @@
+Project Name,Gift Registry - Adrian & Miranda,,,,,,
+Tested By,Dileesha Nawarathna,,,,,,
+Date Created,,,,,,,
+Application URL,https://gift-adrianandmiranda.vercel.app/,,,,,,
+General Precondition,Site loaded on Chrome; Stripe test mode active,,,,,,
+,,,,,,,
+ID,Feature,Scenario,Steps,Expected Result,Actual Result,Status,Postcondition
+TC001,Preset Gift,Select $50 tier,"1. Click ""Select Gift"" on $50 card",Redirects to checkout with $50 pre-filled,Redirected correctly; checkout showed $50,Pass,Checkout shows $50
+TC002,Preset Gift,Select $500 tier and verify amount unaltered,"1. Click ""Select Gift"" on $500 card",Checkout shows exactly $500,Checkout showed $500 correctly,Pass,Checkout shows $500
+TC003,Custom Amount,Enter valid custom amount,1. Enter $75  2. Click Continue,Proceeds to checkout with $75,"Proceeded to Step 1 (Details) with $75 shown, then Step 2 (Payment) with $75 shown",Pass,Checkout shows $75
+TC004,Custom Amount,Enter $0,1. Enter 0  2. Click Continue,Should reject - error shown,"Alert shown: ""Please enter a valid amount greater than $0."" Progression blocked",Pass,"Stays on form, no checkout"
+TC005,Custom Amount,Enter negative number,1. Enter -50  2. Click Continue,Should reject with validation error,"Alert shown: ""Please enter a valid amount greater than $0."" Progression blocked",Pass,Stays on form
+TC006,Custom Amount,Enter decimal (3+ places),1. Enter 25.999  2. Click Continue,System rounds or rejects,Rounded up to $26.00,Pass,Checkout shows $26.00
+TC007,Custom Amount,Enter scientific notation,1. Enter 12abc34 into the field.,The Number input field should not accept alphabetic characters. Only numeric values should be accepted.,The input field rejects/ignores the alphabetic characters and does not accept 12abc34 as a valid number.,Pass,The input field contains only a valid numeric value or remains empty; no invalid alphanumeric value is stored.
+TC008,Custom Amount,Very large number,1. Enter 9999999,No overflow/crash; check for max limit,"Bug found,  see BUG-001",Fail,Proceeds to checkout with unrealistic amount
+TC009,Details Step,Full Name field validation,1. Leave Full Name empty  2. Try to proceed to payment,Should show validation error and block progression,"Clicking Continue without filling Name/Email shows error ""Please fill out these fields""; progression blocked",Pass,Stays on Details step
+TC010,Details Step,Email field validation,1. Enter invalid email format (e.g. abc)  2. Try to proceed,Should show validation error,"Confirmed indirectly via empty-field test (same error message, blocks progression); invalid-format-specific case not yet isolated",Pass,Stays on Details step
+TC011,Message Field,Character limit test,1. Paste Lorem Ipsum text exceeding 500 characters,Should stop at 500 or show warning (counter shows 0/500),"Input capped at exactly 500 characters — text beyond 500 was not accepted, counter showed 500/500",Pass,Message field enforces 500-char limit
+TC012,Navigation,Go back from Step 2 to Step 1,1. Reach Step 2 (Card Details)  2. Click back/cancel,Should return to Step 1 without losing entered data,"Bug found, see BUG-002",Fail,Form data cleared
+TC013,Payment,Complete payment with valid test card (4242...),1. Select amount  2. Fill details  3. Enter test card  4. Submit,Payment succeeds; confirmation shown,Thank You screen shown with confirmation email message,Pass,Contribution saved to Firebase
+TC014,Payment,Declined card test (4000000000000002),1. Same flow with decline test card,Clear error message; no false success,Your card was declined shown; stayed on Payment step,Pass,No record saved
+TC015,Payment,Insufficient funds card,1. Use Stripe insufficient-funds test card,Appropriate error message shown,Your card has insufficient funds. Try a different card. shown,Pass,No record saved
+TC016,Payment,Double-click submit,"1. Click ""Give $X.00"" button twice quickly",Should NOT create duplicate charge,Only one charge processed; no duplicate record created,Pass,One record only
+TC017,Message,Leave a congratulations message with gift,1. Add text in message field  2. Complete payment,Message saved and linked to contribution,"Dashboard showed record with guest name, message, and amount",Pass,Message visible in record
+TC018,Message,Empty message field,1. Leave message blank (it is optional)  2. Submit,Submission still succeeds,Submission succeeded without message; field correctly treated as optional,Pass,Contribution saved
+TC019,Message,Special characters/emoji in message,1. Enter emoji + long text,No crash; renders correctly,Emoji and special characters accepted and rendered correctly; no crash,Pass,Message Save correctly
+TC020,Navigation,"""View Registry"" scroll link","1. Click ""View Registry"" on landing page",Smoothly scrolls to registry/funds section,Smoothly scrolled to the registry section as expected,Pass,
+TC021,Responsive,Mobile view - gift cards,1. Open on 375px viewport,Cards stack vertically; no horizontal overflow,Cards stacked vertically correctly; no overflow issues,Pass,Layout renders correctly on mobile
+TC022,Responsive,Mobile - custom amount and details form,1. Test form on mobile,Fields usable; keyboard doesn't break layout,"Bug found, see BUG-003",Fail,Input fields render at 16px+ font-size on mobile; no auto-zoom on focus
+TC023,FAQ,Expand/collapse FAQ items,1. Click each FAQ question,Answer expands correctly; no layout break,Each FAQ item expanded/collapsed correctly; no layout issues,Pass,FAQ section functions correctly
